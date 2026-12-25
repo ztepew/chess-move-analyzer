@@ -1,0 +1,26 @@
+{
+  "manifest_version": 2,
+  "name": "Chess Move Analyzer",
+  "version": "1.0.0",
+  "description": "Labels every move (brilliant, great, best, ... blunder), shows the engine's top lines with win chances, and keeps per-side stats. Meant for testing your own chess site.",
+  "browser_specific_settings": {
+    "gecko": { "id": "chess-move-analyzer@local.dev" }
+  },
+  "permissions": ["storage", "activeTab"],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_action": {
+    "default_title": "Chess Analyzer",
+    "default_popup": "popup.html"
+  },
+  "content_security_policy": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+}
